@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Market Starter Kit — Launch Today</title>
+  <meta name="description" content="Beginner-friendly stock market course with videos, PDFs, and a private Telegram group. $79.99/month. Cancel anytime." />
+  <style>
+    :root{
+      --bg: #0b0f1a;
+      --bg2:#0e1222;
+      --text:#eef2ff;
+      --muted:#b8c1ff;
+      --primary:#7c5cff;   /* purple */
+      --secondary:#21d4fd; /* cyan */
+      --accent:#ff7ac6;    /* pink */
+      --success:#3be477;   /* green */
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.14);
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --maxw: 1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background: radial-gradient(1200px 800px at 10% -10%, #1a1446 0%, rgba(26,20,70,0) 60%), radial-gradient(1200px 800px at 110% 10%, #152a5b 0%, rgba(21,42,91,0) 60%), linear-gradient(160deg, #0a0d18 0%, #0f1021 60%, #0b0f1a 100%); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw); margin:0 auto; padding:20px}
+    .glow{filter: drop-shadow(0 8px 40px rgba(124,92,255,.45));}
+    header{position:sticky; top:0; z-index: 50; backdrop-filter: blur(10px); background: rgba(10, 12, 24, .45); border-bottom:1px solid var(--stroke)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.3px}
+    .logo{width:40px; height:40px; border-radius:12px; background: conic-gradient(from 180deg at 50% 50%, var(--primary), var(--secondary), var(--accent), var(--primary)); box-shadow: var(--shadow);}
+    .nav a.btn{padding:10px 16px; background: linear-gradient(90deg, var(--secondary), var(--primary)); color:#0a0d18; border-radius:12px; font-weight:900;}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 18px; border-radius:14px; font-weight:900; border:1px solid rgba(255,255,255,.12); transition: transform .08s ease, box-shadow .2s ease; cursor:pointer; box-shadow: 0 6px 22px rgba(124,92,255,.25)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{background: linear-gradient(90deg, var(--secondary), var(--primary)); color:#0a0d18; border-color: transparent;}
+    .btn.ghost{background: transparent; color: var(--text);}
+    .hero{padding: 56px 0 24px}
+    .hero-grid{display:grid; grid-template-columns: 1.2fr 1fr; gap:28px; align-items: center;}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; font-size:12px; font-weight:900; background: linear-gradient(90deg, rgba(33,212,253,.18), rgba(124,92,255,.18)); border:1px solid rgba(255,255,255,.16);}
+    h1{font-size: clamp(30px, 5vw, 60px); line-height:1.04; margin:.5rem 0}
+    .lead{color:var(--muted); font-size: clamp(16px,2vw,20px)}
+    .hero-card{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow);}
+    .grid{display:grid; gap:18px}
+    .bullets{display:grid; gap:10px; margin-top:14px}
+    .bullet{display:flex; gap:10px; align-items:flex-start}
+    .dot{width:10px; height:10px; border-radius:50%; background: var(--success); margin-top:7px; flex-shrink:0}
+    .trust{margin-top:10px; font-size:.95rem; color:#d7ddff}
+    .section{padding: 40px 0}
+    h2{font-size: clamp(22px, 3vw, 36px); margin: 0 0 6px}
+    .muted{color:var(--muted)}
+    .cards-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{background: var(--card); border:1px solid var(--stroke); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow)}
+    .card h3{margin:0 0 6px}
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .price-card{padding:22px; display:flex; flex-direction:column; gap:14px; position:relative; overflow:hidden}
+    .price-card.popular{border:2px solid var(--primary); box-shadow: 0 20px 80px rgba(124,92,255,.25)}
+    .ribbon{position:absolute; top:14px; right:-30px; transform: rotate(30deg); background: linear-gradient(90deg, var(--accent), var(--primary)); color:#0b0f1a; font-weight:900; padding:6px 40px; border-radius:8px}
+    .price{font-size:30px; font-weight:900}
+    .list{display:grid; gap:10px; margin:10px 0}
+    .list li{background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:10px 12px; border-radius:10px}
+    .faq{display:grid; gap:12px}
+    details{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); padding:12px 14px; border-radius:12px}
+    summary{cursor:pointer; font-weight:700}
+    footer{padding:30px 0 50px; color:var(--muted); border-top:1px solid var(--stroke);}
+    @media (max-width: 980px){
+      .hero-grid, .cards-3, .pricing{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo glow" aria-hidden="true"></div>
+        <div>Stock Market Starter Kit</div>
+      </div>
+      <nav>
+        <a href="#learn" class="muted">Curriculum</a>&nbsp;&nbsp;
+        <a href="#pricing" class="muted">Pricing</a>&nbsp;&nbsp;
+        <a href="#faq" class="muted">FAQ</a>&nbsp;&nbsp;
+        <a class="btn" href="#enroll">Enroll</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">🚀 Launch Day • Enrollments Open</span>
+          <h1>Learn the Stock Market in Color — Clear, Practical, Beginner‑Friendly</h1>
+          <p class="lead">Short video lessons, handy PDF guides, and live Q&amp;A, all delivered inside a private Telegram group. Build confidence without the jargon.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 8px">
+            <a id="enroll" class="btn primary glow" href="https://whop.com/elevate-marketing-solutions/gym-lead-boost-blueprint/" target="_blank" rel="noopener">Enroll Now — $79.99/mo</a>
+          </div>
+          <div class="trust">🔒 Secure Checkout • ⚡ Instant Access • ❌ Cancel Anytime</div>
+          <div class="bullets">
+            <div class="bullet"><span class="dot"></span><div>Private Telegram access after purchase</div></div>
+            <div class="bullet"><span class="dot"></span><div>Actionable lessons — learn and apply quickly</div></div>
+            <div class="bullet"><span class="dot"></span><div>Weekly live Q&amp;A with the instructor</div></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3 style="margin-top:0">What You’ll Get</h3>
+          <div class="grid" style="grid-template-columns: 1fr 1fr; gap:12px">
+            <div class="card"><strong>🎬 Video Library</strong><div class="muted">Bite‑size lessons</div></div>
+            <div class="card"><strong>📄 PDF Guides</strong><div class="muted">Checklists &amp; worksheets</div></div>
+            <div class="card"><strong>💬 Telegram Group</strong><div class="muted">Community + support</div></div>
+            <div class="card"><strong>🗓️ Weekly Q&amp;A</strong><div class="muted">Answer your questions live</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" class="section">
+      <div class="container">
+        <h2>Colorful Curriculum. Clear Outcomes.</h2>
+        <p class="muted">Six focused modules that take you from zero to confident beginner.</p>
+        <div class="cards-3">
+          <div class="card">
+            <h3>1) How Markets Work</h3>
+            <p class="muted">Exchanges, orders, indices, and what really moves prices.</p>
+          </div>
+          <div class="card">
+            <h3>2) Accounts &amp; Tools</h3>
+            <p class="muted">Brokerage setup, order types, and basic charts.</p>
+          </div>
+          <div class="card">
+            <h3>3) Risk Management</h3>
+            <p class="muted">Position sizing, diversification, and avoiding common mistakes.</p>
+          </div>
+          <div class="card">
+            <h3>4) Strategies 101</h3>
+            <p class="muted">Long‑term investing, dollar‑cost averaging, simple rules to follow.</p>
+          </div>
+          <div class="card">
+            <h3>5) Research Basics</h3>
+            <p class="muted">Earnings, news, and how to read company info with context.</p>
+          </div>
+          <div class="card">
+            <h3>6) Your First Plan</h3>
+            <p class="muted">Put it all together and build a simple, sustainable plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2>Simple, Flexible Pricing</h2>
+        <p class="muted">Membership includes new lessons, PDFs, and weekly Q&amp;A.</p>
+        <div class="pricing">
+          <div class="card price-card">
+            <div class="muted">Starter</div>
+            <div class="price">$39<span class="muted">/mo</span></div>
+            <ul class="list">
+              <li>Course videos</li>
+              <li>PDF guides</li>
+            </ul>
+            <a class="btn ghost" href="https://whop.com/elevate-marketing-solutions/gym-lead-boost-blueprint/" target="_blank" rel="noopener">Choose Starter</a>
+          </div>
+          <div class="card price-card popular">
+            <div class="ribbon">Most Popular</div>
+            <div class="muted">Complete</div>
+            <div class="price">$79.99<span class="muted">/mo</span></div>
+            <ul class="list">
+              <li>Everything in Starter</li>
+              <li>Private Telegram access</li>
+              <li>Weekly live Q&amp;A</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="btn primary glow" href="https://whop.com/elevate-marketing-solutions/gym-lead-boost-blueprint/" target="_blank" rel="noopener">Choose Complete</a>
+            <div class="muted" style="margin-top:8px">Cancel anytime</div>
+          </div>
+          <div class="card price-card">
+            <div class="muted">Mentor</div>
+            <div class="price">$149<span class="muted">/mo</span></div>
+            <ul class="list">
+              <li>Everything in Complete</li>
+              <li>1:1 onboarding call</li>
+              <li>Direct DM support</li>
+            </ul>
+            <a class="btn ghost" href="https://whop.com/elevate-marketing-solutions/gym-lead-boost-blueprint/" target="_blank" rel="noopener">Choose Mentor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I get access after payment?</summary>
+            <p class="muted">After checkout you’ll see a confirmation screen and receive an invite link to our private Telegram group. Access is instant.</p>
+          </details>
+          <details>
+            <summary>Do I need prior experience?</summary>
+            <p class="muted">No — this is designed for absolute beginners.</p>
+          </details>
+          <details>
+            <summary>Is this financial advice?</summary>
+            <p class="muted">No. This course is for educational purposes only and does not include personalized financial advice. Always do your own research and consider consulting a licensed professional.</p>
+          </details>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <small><strong>Disclaimer:</strong> Educational content only. Past performance is not indicative of future results.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Stock Market Starter Kit. All rights reserved.</div>
+      <div style="margin-top:6px">Contact: <a href="mailto:imnotjohnjacob@gmail.com">imnotjohnjacob@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
